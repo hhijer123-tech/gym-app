@@ -400,8 +400,11 @@ function connect(){
   if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
 document.getElementById('bkDown').addEventListener('click',()=>{
-  const blob=new Blob([JSON.stringify({app:'gym',v:1,saved:Date.now(),data:S})],{type:'application/json'});
-  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='gym-backup-'+ymd(new Date())+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);toast('Backup downloaded');
+  const json=JSON.stringify({app:'gym',v:1,saved:Date.now(),data:S});const name='gym-backup-'+ymd(new Date())+'.json';
+  const nat=window.webkit&&window.webkit.messageHandlers&&window.webkit.messageHandlers.gym;
+  if(nat){nat.postMessage({type:'backup',name,json});return}
+  const blob=new Blob([json],{type:'application/json'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);toast('Backup downloaded');
 });
 document.getElementById('bkUp').addEventListener('change',async e=>{
   const f=e.target.files[0];if(!f)return;
