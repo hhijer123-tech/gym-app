@@ -6,7 +6,7 @@ struct GymApp: App {
         WindowGroup {
             WebAppView()
                 .ignoresSafeArea()
-                .background(Color(red: 0.08, green: 0.08, blue: 0.09).ignoresSafeArea())
+                .background(Color(uiColor: .systemBackground).ignoresSafeArea())
                 .onAppear {
                     // Keep the screen awake while training.
                     UIApplication.shared.isIdleTimerDisabled = true

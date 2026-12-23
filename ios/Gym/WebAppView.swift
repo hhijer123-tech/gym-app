@@ -17,7 +17,9 @@ struct WebAppView: UIViewRepresentable {
         config.mediaTypesRequiringUserActionForPlayback = []
 
         let web = WKWebView(frame: .zero, configuration: config)
-        let bg = UIColor(red: 0.08, green: 0.08, blue: 0.09, alpha: 1)
+        let bg = UIColor { $0.userInterfaceStyle == .dark
+            ? UIColor(red: 0.047, green: 0.055, blue: 0.075, alpha: 1)
+            : UIColor(red: 0.933, green: 0.945, blue: 0.961, alpha: 1) }
         web.isOpaque = false
         web.backgroundColor = bg
         web.scrollView.backgroundColor = bg
@@ -66,7 +68,16 @@ struct WebAppView: UIViewRepresentable {
         // MARK: Messages from the page (backup -> share sheet)
         func userContentController(_ userContentController: WKUserContentController, didReceive message: WKScriptMessage) {
             guard let body = message.body as? [String: Any],
-                  let type = body["type"] as? String, type == "backup",
+                  let type = body["type"] as? String else { return }
+            if type == "haptic" {
+                switch body["style"] as? String {
+                case "success": UINotificationFeedbackGenerator().notificationOccurred(.success)
+                case "medium": UIImpactFeedbackGenerator(style: .medium).impactOccurred()
+                default: UIImpactFeedbackGenerator(style: .light).impactOccurred()
+                }
+                return
+            }
+            guard type == "backup",
                   let json = body["json"] as? String,
                   let name = body["name"] as? String else { return }
             let fileURL = FileManager.default.temporaryDirectory.appendingPathComponent(name)

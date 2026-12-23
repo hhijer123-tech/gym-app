@@ -20,4 +20,4 @@ With a free Apple ID the app stops opening after 7 days. Plug in and press ▶ a
 
 ## Updating the app
 
-The app is `ios/Gym/index.html` (a copy of the site's `index.html`). After changing it, press ▶ again in Xcode.
+The app's web files are copied into `ios/Gym/`. After changing any of them in the main folder, run `tools/sync-ios.sh`, then press ▶ again in Xcode.
