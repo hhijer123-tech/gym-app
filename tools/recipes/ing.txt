@@ -1,0 +1,223 @@
+skewer|0|0|0
+^for |0|0|0
+cooking spray|0|0|0
+ingredients:$|0|0|0
+^water$|0|0|0
+^ice|0|0|0
+stir-fry pork|pork loin tenderloin separable lean only raw|0|0
+pork tenderloin|pork loin tenderloin separable lean only raw|0|454
+pork chop|pork loin center chops lean only raw boneless|0|113
+beef tenderloin|beef tenderloin lean only raw 0" select|0|0
+flank steak|beef flank steak lean only raw choice|0|0
+roast beef|roast beef deli style|0|28
+ground beef|beef ground 93% lean raw|0|0
+top sirloin|beef top sirloin steak lean only raw select|0|85
+ground turkey|ground turkey fat free raw|0|0
+deli turkey|turkey breast sliced prepackaged|0|28
+turkey fillet|turkey breast meat only raw|0|85
+chicken legs|chicken broilers fryers drumstick meat only raw|0|70
+(grilled|roasted|cooked|diced).*chicken|chicken broilers breast meat only cooked roasted|140|0
+chicken breast|chicken broilers fryers breast skinless boneless meat only raw|0|85
+chicken broth|soup chicken broth low sodium canned|240|0
+beef broth|soup beef broth canned ready-to-serve|240|0
+chicken|chicken broilers fryers breast skinless boneless meat only raw|0|85
+salmon|fish salmon sockeye raw|0|113
+snapper|fish snapper mixed raw|0|85
+cod fillet|fish cod atlantic raw|0|85
+white fish|fish cod atlantic raw|0|113
+tuna steak|fish tuna fresh yellowfin raw|0|85
+tuna|fish tuna white canned water drained|146|0
+shrimp|crustaceans shrimp mixed raw|0|15
+scallop.*(sea)|x|0|0
+sea scallop|mollusks scallop mixed raw|0|21
+clams|mollusks clam mixed canned drained|160|0
+anchovy|fish anchovy canned oil drained|240|0
+egg substitute|egg substitute liquid|240|0
+egg whites?|egg white raw fresh|243|33
+eggplant|eggplant raw|82|458
+\beggs?\b|egg whole raw fresh|243|50
+^\W*tofu|tofu firm prepared calcium sulfate magnesium chloride|252|0
+silken tofu|tofu firm prepared calcium sulfate magnesium chloride|252|0
+tofu|tofu firm prepared calcium sulfate magnesium chloride|252|0
+evaporated milk|milk canned evaporated nonfat added|256|0
+buttermilk|milk buttermilk cultured lowfat|245|0
+coconut milk|nuts coconut milk canned|226|0
+^milk|milk lowfat 1% added vitamin|244|0
+milk|milk nonfat fluid added vitamin|245|0
+yogurt|yogurt plain skim milk|245|0
+sour cream|sour cream fat free|256|0
+cream cheese|cheese cream low fat|240|0
+cottage cheese|cheese cottage lowfat 2%|226|0
+parmesan|cheese parmesan grated|100|0
+mozzarella|cheese mozzarella low moisture part-skim shredded|113|0
+feta|cheese feta|150|0
+blue cheese|cheese blue|135|0
+cheddar|cheese cheddar reduced fat|113|0
+(jack) cheese|cheese monterey|113|0
+butter$|butter without salt|227|0
+margarine|butter without salt|227|0
+peanut butter|peanut butter smooth without salt|258|0
+sesame oil|oil sesame salad|218|0
+\boil\b|oil olive salad|216|0
+mayonnaise|mayonnaise reduced-calorie|240|0
+caesar dressing|dressing caesar low calorie|240|0
+vinaigrette|salad dressing italian fat-free|240|0
+pesto|pesto basil|240|0
+vinegar|vinegar cider|239|0
+soy sauce|soy sauce shoyu low sodium|256|0
+teriyaki|sauce teriyaki ready-to-serve|288|0
+hoisin|sauce hoisin ready-to-serve|256|0
+fish sauce|sauce fish ready-to-serve|288|0
+worcestershire|sauce worcestershire|275|0
+^chili sauce|sauce chili peppers|273|0
+(hot|chili) (chili )?sauce|sauce ready-to-serve pepper hot|226|0
+curry paste|spices curry powder|100|0
+ketchup|catsup|240|0
+mustard|mustard prepared yellow|249|0
+salsa|sauce salsa ready-to-serve|259|0
+wine|beverage wine table white|236|0
+sherry|beverage wine table white|236|0
+mirin|beverage wine table white|236|0
+maple syrup|syrups maple|315|0
+honey|honey|339|0
+brown sugar|sugars brown|220|0
+powdered sugar|sugars powdered|120|0
+sugar|sugars granulated|200|0
+cocoa|cocoa dry powder unsweetened|86|0
+vanilla|0|0|0
+baking (powder|soda)|0|0|0
+cornstarch|cornstarch|128|0
+cornbread|bread cornbread dry mix prepared|0|65
+corn tortilla|tortillas ready-to-bake corn|0|26
+tortilla|tortillas ready-to-bake whole wheat|0|45
+pitas?\b|bread pita whole-wheat|0|64
+hamburger bun|rolls hamburger whole grain|0|50
+baguette|bread french vienna|0|300
+breadcrumb|bread crumbs dry grated plain|108|0
+(whole-wheat|whole wheat) bread|bread whole-wheat commercially prepared|0|28
+phyllo|phyllo dough|0|19
+wheat flour|wheat flour whole-grain|120|0
+flour|wheat flour white all-purpose enriched bleached|125|0
+cornflake|cereals ready-to-eat corn flakes kellogg|60|0
+oat cereal|cereals ready-to-eat general mills cheerios|28|0
+oats|cereals oats regular quick not fortified dry|81|0
+cornmeal|cornmeal whole-grain yellow|122|0
+instant brown rice|rice brown medium-grain raw|185|0
+cooked brown rice|rice brown long-grain cooked|195|0
+rice.*vinegar|vinegar cider|239|0
+instant white rice|rice white long-grain precooked instant enriched dry|185|0
+rice|rice white long-grain regular raw enriched|185|0
+quinoa|quinoa uncooked|170|0
+kasha|buckwheat groats roasted dry|164|0
+couscous|couscous dry|173|0
+orzo|pasta dry enriched|170|0
+udon|noodles japanese soba dry|0|0
+whole.*(pasta|spaghetti|linguini)|pasta whole-wheat dry|91|0
+(pasta sauce)|sauce pasta spaghetti marinara ready-to-serve low sodium|250|0
+pasta|pasta dry enriched|91|0
+spaghetti|pasta dry enriched|91|0
+macaroni|pasta dry enriched|105|0
+black beans|beans black turtle canned|172|0
+kidney beans|beans kidney red canned drained|172|0
+cannellini|beans white canned|172|0
+(chickpea|garbanzo)|chickpeas canned drained solids|160|0
+pinto beans|beans pinto canned drained|172|0
+pink beans|beans pink raw|210|0
+lentils|lentils raw|192|0
+edamame|edamame frozen unprepared|155|0
+lima beans|lima beans frozen fordhook unprepared|164|0
+green beans|beans snap green raw|110|0
+(snow )?peapods|peas edible-podded raw|63|0
+peas and carrots|peas carrots frozen unprepared|140|0
+peas|peas green frozen unprepared|134|0
+corn\b|corn sweet yellow frozen kernels cut off cob unprepared|136|0
+winter squash|squash winter butternut frozen unprepared|240|0
+squash|squash winter butternut frozen unprepared|240|0
+stir-fry|vegetables mixed frozen unprepared|140|0
+(vegetables)|vegetables mixed frozen cooked drained without|140|0
+artichoke|artichokes frozen unprepared|168|0
+roasted red peppers|peppers sweet red raw|140|0
+pimiento|pimento canned|192|0
+bell pepper|peppers sweet red raw|149|119
+red pepper, crushed|0|0|0
+crushed red pepper|0|0|0
+(chili|jalape).*pepper|peppers jalapeno raw|90|14
+black pepper|0|0|0
+white pepper|0|0|0
+cayenne|0|0|0
+tomato paste|tomato paste canned without salt|262|0
+tomato sauce|tomato products canned sauce|245|0
+tomato juice|tomato juice canned without salt|243|0
+(canned|whole|stewed|no-salt).*tomatoes|tomatoes red ripe canned packed in tomato juice no salt|240|0
+cherry tomato|tomatoes red ripe raw year|149|17
+sundried|tomatoes sun-dried|54|2
+tomato|tomatoes red ripe raw year|180|123
+arugula|spinach raw|30|0
+frozen.*spinach|spinach frozen chopped unprepared|156|0
+spinach|spinach raw|30|0
+kale|kale raw|67|0
+bok choy|cabbage chinese pak-choi raw|70|0
+cabbage|cabbage raw|89|900
+romaine|lettuce cos romaine raw|47|300
+lettuce|lettuce red leaf raw|28|17
+greens|lettuce red leaf raw|36|0
+broccoli|broccoli raw|91|0
+cauliflower|cauliflower raw|107|588
+asparagus|asparagus raw|134|16
+carrot|carrots raw|122|61
+celery|celery raw|101|40
+cucumber|cucumber peeled raw|133|280
+zucchini|squash summer zucchini includes skin raw|124|196
+beet|beets raw|136|82
+fennel|fennel bulb raw|87|234
+leek|leeks raw|89|89
+portabella|mushrooms portabella raw|86|84
+shiitake|mushrooms shiitake raw|70|19
+porcini|mushrooms shiitake dried|30|0
+mushroom|mushrooms white raw|70|18
+water chestnut|waterchestnuts chinese canned|140|0
+plantain|plantains raw|148|179
+new.*potato|potatoes flesh and skin raw|150|60
+potato|potatoes flesh and skin raw|150|173
+pearl onion|onions raw|160|8
+scallion|onions spring scallions raw|100|15
+shallot|shallots raw|160|25
+onion|onions raw|160|110
+garlic powder|0|0|0
+garlic|garlic raw|136|3
+ground ginger|0|0|0
+ginger|ginger root raw|96|0
+lemongrass|0|0|0
+avocado|avocados raw all commercial|150|136
+olive|olives ripe canned small|135|4
+capers|capers canned|136|0
+apple cider|vinegar cider|239|0
+pineapple|pineapple canned juice pack drained|181|0
+apple|apples raw with skin|125|182
+banana|bananas raw|150|118
+orange juice|orange juice raw|248|0
+(orange|tangerine)|oranges raw all commercial|180|131
+lemon juice|lemon juice raw|244|0
+lime juice|lime juice raw|242|0
+lemon|lemon juice raw|244|40
+lime|lime juice raw|242|30
+grape|grapes red green european raw|151|5
+strawberr|strawberries raw|152|12
+blueberr|blueberries raw|148|0
+blackberr|blackberries raw|144|0
+watermelon|watermelon raw|152|0
+raisin|raisins seedless|145|0
+cherries|cranberries dried sweetened|120|0
+cranberries|cranberries dried sweetened|120|0
+pine nut|nuts pine nuts dried|135|0
+walnut|nuts walnuts english|117|0
+pecan|nuts pecans|109|0
+almond|nuts almonds|92|0
+peanut|peanuts all types dry-roasted without|146|0
+sunflower seed|seeds sunflower kernels dry roasted without|128|0
+sesame seed|seeds sesame whole dried|144|0
+parsley|parsley fresh|60|0
+cilantro|coriander cilantro leaves raw|16|0
+mint|0|0|0
+basil|basil fresh|24|0
+(dill|chive|sage|oregano|tarragon|thyme|bay|herbs|spice|season|cumin|coriander|cinnamon|allspice|clove|nutmeg|paprika|chili powder|anise|salt)|0|0|0

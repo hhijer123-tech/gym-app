@@ -15,6 +15,7 @@ def row(i):
     for j in IX:
         try:o.append(float(r[j]))
         except (ValueError,IndexError):o.append(0.0)
+    if i=='15047':o[KEYS.index('vd')]=float(ab['15046'][C.index('vd')])   # cooked mackerel has no vitamin D figure: use raw
     return o
 g=lambda x:float('%.3g'%x) if x else 0
 sh=lambda x:('%g'%g(x)).replace('0.','.',1) if 0<x<1 else '%g'%g(x)
@@ -42,7 +43,7 @@ White rice, cooked|20045
 Brown rice, cooked|20037
 Whole wheat pasta, cooked|20125
 Whole wheat bread|18075
-Bagel, plain|18001
+Bagel, plain|18406
 Potato, baked with skin|11674
 Sweet potato, baked|11508
 Banana|09040
@@ -127,6 +128,88 @@ Falafel|16138
 Coffee with milk|14209*.85 01079*.15
 Orange juice|09206
 Soda|14147'''
+# more nutrient-rich foods: name|serving|grams|USDA number
+P='''Beef liver, cooked|3 oz|85|13327
+Oysters, cooked|3 oz|85|15169
+Clams, cooked|3 oz|85|15160
+Mussels, cooked|3 oz|85|15165
+Crab, cooked|3 oz|85|15137
+Rainbow trout, cooked|5 oz|142|15241
+Mackerel, cooked|3 oz|88|15047
+Sockeye salmon, cooked|5 oz|142|15086
+Herring, cooked|3 oz|85|15040
+Yellowfin tuna, cooked|5 oz|142|15221
+Halibut, cooked|5 oz|142|15037
+Cod, cooked|5 oz|142|15016
+Tilapia, cooked|5 oz|142|15262
+Turkey breast, roasted|5 oz|142|05220
+Pork tenderloin, roasted|5 oz|142|10061
+Lamb leg, lean, roasted|5 oz|142|17018
+Chicken thigh, roasted|1 thigh|116|05098
+Kale, raw|2 cups|42|11233
+Kale, cooked|1 cup|130|11234
+Collard greens, cooked|1 cup|190|11162
+Swiss chard, cooked|1 cup|175|11148
+Spinach, cooked|1 cup|180|11458
+Brussels sprouts, cooked|1 cup|156|11099
+Cabbage, raw|1 cup|89|11109
+Cauliflower, raw|1 cup|107|11135
+Romaine lettuce|2 cups|94|11251
+Butternut squash, baked|1 cup|205|11486
+Pumpkin, canned|1 cup|245|11424
+Green peas, cooked|1 cup|160|11305
+Edamame|1 cup|155|11212
+Beets, cooked|½ cup|85|11081
+Artichoke, cooked|1 medium|120|11008
+Okra, cooked|1 cup|160|11279
+Onion, raw|½ cup|80|11282
+Parsley, fresh|¼ cup|15|11297
+Shiitake mushrooms, cooked|1 cup|145|11269
+Portobello, UV-treated, grilled|1 cup|121|11939
+Tomato paste|¼ cup|66|11546
+Chickpeas, cooked|1 cup|164|16057
+Kidney beans, cooked|1 cup|177|16033
+Pinto beans, cooked|1 cup|171|16043
+White beans, cooked|1 cup|179|16050
+Lima beans, cooked|1 cup|188|16072
+Soybeans, cooked|1 cup|172|16109
+Tempeh|3 oz|85|16114
+Quinoa, cooked|1 cup|185|20137
+Bulgur, cooked|1 cup|182|20013
+Barley, cooked|1 cup|157|20006
+Wheat germ|2 tbsp|14|20078
+Sunflower seeds|1 oz|28|12037
+Chia seeds|1 oz|28|12006
+Flaxseed|2 tbsp|20|12220
+Hemp seeds|3 tbsp|30|12012
+Sesame seeds|1 oz|28|12024
+Walnuts|1 oz|28|12155
+Cashews|1 oz|28|12087
+Pistachios|1 oz|28|12151
+Brazil nut|1 nut|5|12078
+Pecans|1 oz|28|12142
+Hazelnuts|1 oz|28|12120
+Peanuts|1 oz|28|16390
+Kiwi|2 fruits|138|09148
+Papaya|1 cup|145|09226
+Cantaloupe|1 cup|160|09181
+Guava|1 fruit|55|09139
+Grapefruit|½ fruit|123|09112
+Raspberries|1 cup|123|09302
+Blackberries|1 cup|144|09042
+Dried apricots|¼ cup|33|09032
+Prunes|¼ cup|44|09291
+Dates|2 dates|48|09421
+Pomegranate seeds|½ cup|87|09286
+Swiss cheese|1 oz|28|01040
+Parmesan cheese|1 oz|28|01033
+Mozzarella cheese, part skim|1 oz|28|01028
+Ricotta cheese, part skim|½ cup|124|01037
+Yogurt, plain, nonfat|1 cup|245|01118
+Soy drink, fortified|1 cup|243|16139
+Orange juice, fortified|1 cup|249|09210
+Cod liver oil|1 tsp|4.5|04589
+Dark chocolate, 70-85%|1 oz|28|19904'''
 N={}
 for l in M.split('\n'):
     n,q=l.split('|');v=[0]*len(KEYS)
@@ -136,7 +219,7 @@ for l in M.split('\n'):
         if '-v' in sys.argv and '*' in t or '-v' in sys.argv and n in('Sandwich','French toast','Chocolate cake','Cookies','Soda'):print(n,'<-',des[i][2][:60],s)
         for k,x in enumerate(row(i)):v[k]+=x*float(s or 1)
     N[n]=v
-open(OUT+'/nutri.js','w').write('/* USDA National Nutrient Database SR28 (public domain), per 100 g. Made by tools/make_foods.py */\nconst NUT={'+',\n'.join(json.dumps(n,ensure_ascii=False)+':['+','.join(sh(x) for x in v)+']' for n,v in N.items())+'};\n')
+open(OUT+'/nutri.js','w').write('/* USDA National Nutrient Database SR28 (public domain), per 100 g. Made by tools/make_foods.py */\nconst NUT={'+',\n'.join(json.dumps(n,ensure_ascii=False)+':['+','.join(sh(x) for x in v)+']' for n,v in N.items())+'};\nconst POOL=[\n'+',\n'.join(json.dumps([a,b,float(c)],ensure_ascii=False)[:-1]+',['+','.join(sh(x) for x in row(d))+']]' for a,b,c,d in (l.split('|') for l in P.split('\n')))+'];\n')
 SKIP={'0300','3500'};L=[]
 for i,r in des.items():
     if i not in ab or r[1] in SKIP:continue

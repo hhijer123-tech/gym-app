@@ -262,7 +262,7 @@ bal:[['Breakfast','Oats, dry:1,Milk, 2%:1,Banana:1'],['Lunch','Tuna, canned in w
 veg:[['Breakfast','Eggs:1,Whole wheat bread:1,Avocado:1'],['Lunch','Black beans, cooked:1,Brown rice, cooked:1,Red bell pepper:1'],['Snack','Greek yogurt, 2%:1,Pumpkin seeds:1'],['Dinner','Tofu, firm, calcium-set:1.5,Whole wheat pasta, cooked:1,Spinach, raw:1']],
 vegan:[['Breakfast','Oats, dry:1,Peanut butter:1,Blueberries:1'],['Lunch','Lentils, cooked:1,Brown rice, cooked:1,Red bell pepper:1'],['Snack','Hummus:1,Pumpkin seeds:1,Orange:1'],['Dinner','Tofu, firm, calcium-set:2,Sweet potato, baked:1,Broccoli, cooked:1']],
 df:[['Breakfast','Eggs:1.5,Oats, dry:1,Banana:1'],['Lunch','Chicken breast, cooked:1,White rice, cooked:1,Avocado:1'],['Snack','Almonds:1,Orange:1'],['Dinner','Sirloin steak, lean, cooked:1,Potato, baked with skin:1,Spinach, raw:1']]};
-const MEAT=/chicken|beef|steak|salmon|tuna|sardine/i,DAIRY=/yogurt|milk|cheese|whey/i,EGG=/egg/i;
+const MEAT=/chicken|beef|steak|salmon|tuna|sardine|turkey|pork|lamb|trout|mackerel|herring|halibut|^cod|tilapia|oyster|clam|mussel|crab|shrimp|bacon|sausage|ribs|fish/i,DAIRY=/yogurt|milk|cheese|whey/i,EGG=/egg/i;
 
 /* foods: name, serving, then NKEYS per serving (approx. USDA) */
 const NKEYS=['kcal','p','c','f','fib','ca','fe','mg','k','zn','b12','vc','vd','na','b1','b2','b3','b5','b6','fol','cho','va','ve','vk','ph','cu','mn','se','sug','sat'];
@@ -334,6 +334,31 @@ fib|Fiber|g|o|Feeds your gut, keeps you regular and helps you feel full.
 na|Sodium|mg|x|This one is a limit. Most of it comes from packaged and restaurant food.
 sug|Total sugar|g|i|Includes the natural sugar in fruit and milk, so there's no set target. It's added sugar that's worth keeping low.
 sat|Saturated fat|g|x|This one is a limit: about a tenth of your calories. It's mostly in butter, cheese, fatty meat and pastries.`.split('\n').map(r=>r.split('|'));
+/* key|benefits|signs you may be low|caution */
+const BENEFIT=Object.fromEntries(`va|Keeps your night vision working;Strengthens the lining of your lungs and gut, your first defense against infection;Helps skin and other cells grow and repair|Trouble seeing in dim light, dry eyes|Liver is so rich in vitamin A that once a week is plenty. If you're pregnant, avoid liver and high-dose vitamin A. Too much can harm a baby.
+b1|Turns the carbs you eat into energy;Keeps your nerves and heart muscle working|Tiredness, irritability, weak muscles
+b2|Helps release energy from food;Works with other B vitamins to make red blood cells;Keeps skin, lips and eyes healthy|Cracks at the corners of your mouth, sore throat
+b3|Turns food into usable energy;Helps repair DNA;Keeps skin and nerves healthy|Rough skin, tiredness, headaches
+b5|Releases energy from fat and carbs;Helps make hormones and cholesterol your body needs|Running low is very rare
+b6|Helps you use the protein you eat to build muscle;Makes brain chemicals that affect mood and sleep;Helps make hemoglobin, which carries oxygen|Cracked lips, low mood, anemia
+b12|Makes healthy red blood cells;Protects the coating around your nerves;Needed to make DNA|Tiredness, numb or tingling hands and feet, memory trouble
+fol|Makes new cells and DNA;Lowers the risk of serious birth defects when taken before and early in pregnancy;Prevents one type of anemia|Tiredness, mouth sores|If you could become pregnant, 400 µg of folic acid a day from a supplement or fortified food is recommended.
+cho|Makes the brain chemical used for memory and muscle control;Moves fat out of your liver;Supports a baby's brain in pregnancy|Muscle or liver problems, though this is uncommon
+vc|Builds collagen for tendons, skin and healing wounds;Helps you absorb iron from plants;Protects cells and supports your immune system|Bleeding gums, slow healing, easy bruising
+vd|Helps you absorb calcium for strong bones;Supports muscle strength;Helps your immune system work|Bone or muscle aches and weakness. A blood test can check it.
+ve|Protects your cells from damage;Supports your immune system;Helps keep blood vessels open|Running low is rare, and mostly affects people who can't absorb fat well
+vk|Lets your blood clot when you're cut;Helps put calcium into your bones|Easy bruising or bleeding|If you take warfarin, keep your intake steady and talk to your doctor before changing it.
+ca|Builds and keeps strong bones and teeth;Lets muscles contract, including your heart;Helps nerves send signals|Often no early signs. Over years, bones get weaker.
+fe|Carries oxygen to your muscles and brain;Supports energy and workout stamina;Helps the immune system|Tiredness, short of breath, pale skin, feeling cold|Don't take iron pills unless a test shows you're low. Too much is harmful.
+mg|Helps muscles contract and relax;Supports steady blood sugar and blood pressure;Helps build bone and release energy|Muscle cramps, tiredness, poor appetite
+ph|Builds bones and teeth with calcium;Helps store and use energy in every cell|Running low is rare|If you have kidney disease, ask your doctor how much is right.
+k|Helps lower blood pressure by balancing sodium;Keeps your heartbeat steady;Helps muscles contract|Weakness, cramps, constipation|If you have kidney disease or take blood pressure pills, ask your doctor how much is right.
+zn|Helps wounds heal;Supports your immune system;Helps build protein and keep your sense of taste|Slow healing, getting sick often, loss of taste
+cu|Helps you absorb and use iron;Builds connective tissue and blood vessels;Supports nerves and immunity|Tiredness, pale skin. Very high zinc doses can cause it.
+mn|Helps form bone and cartilage;Helps you use carbs and protein;Protects cells from damage|Running low is very rare
+se|Helps your thyroid control your metabolism;Protects cells from damage;Supports your immune system|Running low is rare in the US|Stick to 1 or 2 Brazil nuts a day. Eating many, often, can give you too much selenium.
+fib|Keeps you regular;Helps lower LDL ("bad") cholesterol;Steadies blood sugar and keeps you full longer|Constipation, getting hungry soon after eating|Add fiber gradually and drink plenty of water.
+p|Builds and repairs muscle after training;Keeps you full;Helps you hold on to muscle while losing weight|Losing muscle, slow recovery|If you have kidney disease, ask your doctor how much is right.`.split('\n').map(r=>{const [k,b,l,c]=r.split('|');return [k,{b:b.split(';'),l,c}]}));
 /* how well today's food covers the nutrients each thing depends on */
 const WELL={muscle:['Muscle','p mg k zn vd ca','#1f4dff','M4 9v6M7 6v12M17 6v12M20 9v6M7 12h10','Protein to build with, plus the minerals muscles need to contract and repair.'],
 energy:['Energy','fe b1 b2 b3 b5 b6 b12 mg','#c46a00','M13 3 5 14h6l-1 7 8-11h-6z','Iron to carry oxygen, and the B vitamins that turn food into fuel.'],
@@ -430,4 +455,4 @@ Lean beef pasta|25|Ground beef 90% lean, cooked:140;Whole wheat pasta, cooked:20
 Shrimp and avocado salad|12|Grilled shrimp:180;Avocado:90;Tomatoes:100;Cucumber:100;Spinach, raw:60;Olive oil:10|Lime, chili flakes|Pan-fry the shrimp for 2 minutes a side, until they're pink all the way through.>Chop the vegetables and toss them with the oil and lime.>Top with the shrimp.|greens,shrimp,avocado,tomato
 Hummus veggie plate|10|Hummus:90;Whole wheat bread:64;Carrots:100;Cucumber:100;Red bell pepper:80;Eggs:100|Paprika, lemon|Boil the eggs for 8 minutes, then cool and halve them.>Cut the vegetables into sticks.>Spread the hummus, dust it with paprika, and arrange everything around it.|hummus,egg,carrot,cucumber
 Cottage cheese pancakes|15|Cottage cheese, 2%:150;Eggs:100;Oats, dry:50;Strawberries:100|Vanilla, cinnamon|Blend the cottage cheese, eggs, oats and vanilla until smooth.>Cook small pancakes over medium heat for 2 to 3 minutes a side.>Top with strawberries.|pancake,straw`.split('\n').map(r=>{const [n,t,i,x,s,d]=r.split('|');return {n:n.replace('white bean-style','bean').replace('noodle-free ',''),t:+t,i:i.split(';').map(q=>{const k=q.lastIndexOf(':');return [q.slice(0,k),+q.slice(k+1)]}),x,s:s.split('>'),d:d.split(',')}});
-const RMEAT=/chicken|beef|steak|salmon|tuna|sardine|shrimp/i;
+
