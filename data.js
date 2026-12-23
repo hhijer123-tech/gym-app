@@ -128,7 +128,15 @@ Heel slide|Knee|bw|hamstrings,quads|/side|On your back, slide your heel in and o
 Ankle alphabet|Ankle|bw|calves|sec|Draw letters in the air with your big toe.
 Band ankle eversion|Ankle|band|calves|/side|Turn your foot outward against the band.
 Single-leg balance|Ankle|bw|calves,glutes|sec|Soft knee. Stand near a wall.
-Wall calf stretch|Ankle|bw|calves|sec|Back leg straight, heel down.`.trim().split('\n').map(r=>{const [n,g,e,m,rl,how]=r.split('|');return {n,g,e,m:m.split(','),rl,how}});
+Wall calf stretch|Ankle|bw|calves|sec|Back leg straight, heel down.
+Thumbs-up arm raise|Shoulder|db|shoulders|/side|Very light weight. Lift slightly in front of you, thumb up, to shoulder height only.
+Side-lying external rotation|Shoulder|db|shoulders|/side|Lie on your good side, elbow tucked on a towel, lift your hand toward the ceiling.
+Band internal rotation|Shoulder|band|shoulders|/side|Elbow at your side, pull the band across your belly.
+Neck side press|Neck|bw|neck|sec|Hand on the side of your head. Press gently and don't let it move.
+Forearm rotation|Elbow & wrist|db|forearms|/side|Hold one end of a light dumbbell, elbow at your side. Turn palm up, then palm down, slowly.
+Terminal knee extension|Knee|band|quads|/side|Band behind your knee, pull your knee straight and squeeze your thigh.
+Band ankle inversion|Ankle|band|calves|/side|Turn the sole of your foot inward against the band.
+Towel scrunch|Ankle|bw|calves|sec|Bare foot on a towel. Pull it toward you with your toes.`.trim().split('\n').map(r=>{const [n,g,e,m,rl,how]=r.split('|');return {n,g,e,m:m.split(','),rl,how}});
 const PTG=['Neck','Shoulder','Elbow & wrist','Low back','Hip','Knee','Ankle'];
 const EQ={bb:'Barbell',db:'Dumbbells',m:'Machine / cable',bw:'Bodyweight',band:'Band',c:'Cardio',kb:'Kettlebell',o:'Other'};
 const MUS={chest:'Chest',shoulders:'Shoulders',biceps:'Biceps',triceps:'Triceps',forearms:'Forearms',abs:'Abs',obliques:'Obliques',traps:'Traps',lats:'Back',lowback:'Lower back',glutes:'Glutes',quads:'Quads',hamstrings:'Hamstrings',calves:'Calves',adductors:'Groin',neck:'Neck'};
