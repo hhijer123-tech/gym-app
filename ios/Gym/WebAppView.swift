@@ -54,6 +54,8 @@ struct WebAppView: UIViewRepresentable {
                 return
             }
             var mime = UTType(filenameExtension: file.pathExtension)?.preferredMIMEType ?? "application/octet-stream"
+            if ["js", "mjs"].contains(file.pathExtension) { mime = "text/javascript" }
+            if file.pathExtension == "wasm" { mime = "application/wasm" }
             if mime.hasPrefix("text/") { mime += "; charset=utf-8" }
             let headers = ["Content-Type": mime, "Content-Length": String(data.count)]
             if let response = HTTPURLResponse(url: url, statusCode: 200, httpVersion: "HTTP/1.1", headerFields: headers) {

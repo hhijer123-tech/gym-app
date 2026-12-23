@@ -96,3 +96,6 @@ dialog:focus-visible{outline:0}dialog[open]{display:flex;flex-direction:column}d
 .alert{background:color-mix(in srgb,var(--bad) 12%,transparent);color:var(--bad);border-radius:20px;padding:15px 17px;margin:12px 0}.alert b{display:block}
 @media(max-width:360px){.set,.lb{grid-template-columns:26px 1fr 66px 56px 46px;gap:5px}}
 @media(prefers-reduced-motion:reduce){*,*::before,::backdrop{animation:none!important;transition-duration:.01ms!important}}
+.flip{position:absolute;right:0;top:12px;background:var(--card)}#ppill{position:absolute;left:0;top:10px;max-width:47%;pointer-events:none}
+.pill{pointer-events:auto;display:flex;align-items:center;gap:12px;min-height:52px;padding:7px 10px 7px 16px;border-radius:20px;background:var(--ink);color:var(--bg);box-shadow:0 8px 26px rgb(10 20 50/.3);animation:in .35s var(--spring)}.pill b{display:block;line-height:1.15}.pill .chev{color:inherit}
+.pill .chev{width:18px;height:18px;flex:none}

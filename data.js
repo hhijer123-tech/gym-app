@@ -1,7 +1,7 @@
 /* Exercises, injury rules, plan templates, strength standards and foods. */
 /* name | group | equipment | muscles (main first) | rep label | how-to */
 const LIB=`
-Back squat|Legs|bb|quads,glutes||Bar on your upper back, brace, sit down between your hips, drive up.
+Back squat|Legs|bb|quads,glutes,adductors||Bar on your upper back, brace, sit down between your hips, drive up.
 Front squat|Legs|bb|quads,glutes||Bar across the front of your shoulders, elbows high, stay upright.
 Leg press|Legs|m|quads,glutes||Feet mid-platform. Lower until just before your hips tuck under.
 Goblet squat|Legs|db|quads,glutes||Hold one dumbbell at your chest, elbows inside your knees.
@@ -63,6 +63,33 @@ Triceps pushdown|Arms|m|triceps||Elbows at your sides, lock out fully.
 Skull crusher|Arms|bb|triceps||Lower toward your forehead, elbows in.
 Overhead triceps extension|Arms|db|triceps||Elbows by your ears, full stretch.
 Close-grip push-up|Arms|bw|triceps,chest||Hands under your chest, elbows brush your ribs.
+Copenhagen plank|Legs|bw|adductors,obliques|sec|Side plank with your top leg on a bench. Bend that knee to make it easier.
+Ball squeeze|Hip|bw|adductors||On your back, knees bent, squeeze a ball or pillow between your knees for 5 seconds.
+Adductor machine|Legs|m|adductors||Start narrow, squeeze in, open slowly.
+Side lunge|Legs|bw|adductors,quads|/side|Step wide, sit into one hip, keep the other leg straight.
+Tibialis raise|Legs|bw|tibialis||Lean your back on a wall, heels forward, pull your toes up.
+Bent-knee calf raise|Legs|bw|calves||Knees bent the whole time, rise onto your toes.
+Standing knee raise|Hip|band|hipflex|/side|Band around your foot, lift your knee to hip height, lower slowly.
+Push-up plus|Shoulder|bw|chest,shoulders||At the top of a push-up, push the floor away a bit more.
+Shrug|Back|db|traps||Lift straight up toward your ears, pause, lower slowly.
+Reverse curl|Arms|db|forearms,biceps||Palms down, elbows still.
+Kettlebell and band curl|Arms|kb|biceps||Stand on the band and hold it with the kettlebell. Slow on the way down.
+Band reverse fly|Shoulders|band|shoulders,traps||Arms nearly straight, open wide at chest height, squeeze your shoulder blades.
+Kettlebell side bend|Core|kb|obliques|/side|Weight in one hand, bend toward it, stand tall again.
+Single-arm farmer's walk|Core|kb|obliques,forearms,traps|m|Walk tall and don't lean. 30 to 40 metres, then swap hands.
+Banded glute kickback|Legs|band|glutes|/side|Band around your ankle, push your heel straight back, ribs down.
+Banded hip abduction|Legs|band|glutes|/side|Stand tall, move your leg out to the side, no leaning.
+Single-arm band fly|Chest|band|chest|/side|Band anchored to the side, sweep your arm across your chest.
+Pallof press circles|Core|band|obliques,abs|/side|Hold the band out front and draw slow circles. Don't let it twist you.
+Single-arm band row|Back|band|lats,traps|/side|Pull to your ribs without turning your body.
+Rotational band punch|Core|band|obliques,chest|/side|Turn from your back foot and punch forward.
+Half-kneeling kettlebell press|Shoulders|kb|shoulders,triceps|/side|One knee down, squeeze that glute, press straight up.
+Kettlebell woodchopper|Core|kb|obliques,shoulders|/side|Swing diagonally from hip to opposite shoulder, turning your feet.
+Push-up to mountain climber|Chest|bw|chest,abs||One push-up, then drive each knee in. Keep your hips low.
+Kettlebell V-up|Core|kb|abs,hipflex||Hold a light kettlebell and fold up, hands to feet.
+Back hyperextension|Back|bw|lowback,glutes||Hinge at your hips and rise to a straight line, no higher.
+Back extension with rotation|Back|bw|lowback,obliques|/side|Rise to a straight line, then turn gently to one side.
+Dead bug with punch|Core|bw|abs|/side|Opposite arm and leg, punch up as your leg reaches out.
 Plank|Core|bw|abs|sec|Elbows under shoulders, ribs down, squeeze your glutes.
 Side plank|Core|bw|obliques|sec|Straight line from head to feet. Swap sides halfway.
 Dead bug|Core|bw|abs|/side|Low back pressed into the floor, move slowly.
@@ -104,16 +131,56 @@ Single-leg balance|Ankle|bw|calves,glutes|sec|Soft knee. Stand near a wall.
 Wall calf stretch|Ankle|bw|calves|sec|Back leg straight, heel down.`.trim().split('\n').map(r=>{const [n,g,e,m,rl,how]=r.split('|');return {n,g,e,m:m.split(','),rl,how}});
 const PTG=['Neck','Shoulder','Elbow & wrist','Low back','Hip','Knee','Ankle'];
 const EQ={bb:'Barbell',db:'Dumbbells',m:'Machine / cable',bw:'Bodyweight',band:'Band',c:'Cardio',kb:'Kettlebell',o:'Other'};
-const MUS={chest:'Chest',shoulders:'Shoulders',biceps:'Biceps',triceps:'Triceps',forearms:'Forearms',abs:'Abs',obliques:'Obliques',traps:'Traps',lats:'Back',lowback:'Lower back',glutes:'Glutes',quads:'Quads',hamstrings:'Hamstrings',calves:'Calves',adductors:'Inner thigh',neck:'Neck'};
+const MUS={chest:'Chest',shoulders:'Shoulders',biceps:'Biceps',triceps:'Triceps',forearms:'Forearms',abs:'Abs',obliques:'Obliques',traps:'Traps',lats:'Back',lowback:'Lower back',glutes:'Glutes',quads:'Quads',hamstrings:'Hamstrings',calves:'Calves',adductors:'Groin',neck:'Neck'};
+
+MUS.tibialis='Shins';MUS.hipflex='Hip flexors';
+/* every muscle on the 3D body: name | anatomical name | parent group | view | what it does | exercises, best first */
+const PARTS=Object.fromEntries(`
+uchest|Upper chest|Pectoralis major, clavicular head|chest|f|Lifts your arms forward and up.|Incline dumbbell press,Incline bench press,Incline push-up
+chest|Chest|Pectoralis major|chest|f|Pushes things away and brings your arms together.|Bench press,Dumbbell bench press,Machine chest press,Push-up
+fdelt|Front shoulder|Anterior deltoid|shoulders|f|Raises your arm in front of you.|Overhead press,Seated dumbbell press,Pike push-up,Machine chest press
+sdelt|Side shoulder|Lateral deltoid|shoulders|f|Raises your arm out to the side. Makes you look wider.|Lateral raise,Seated dumbbell press,Overhead press
+rdelt|Rear shoulder|Posterior deltoid|shoulders|b|Pulls your arm back and helps your posture.|Face pull,Rear delt fly,Band pull-apart
+biceps|Biceps|Biceps brachii|biceps|f|Bends your elbow and turns your palm up.|Dumbbell curl,Barbell curl,Chin-up,Band curl
+brach|Outer arm|Brachialis|biceps|f|Bends your elbow and makes your arm look thicker.|Hammer curl,Reverse curl
+triceps|Triceps|Triceps brachii|triceps|b|Straightens your elbow. It's most of your upper arm.|Triceps pushdown,Overhead triceps extension,Close-grip push-up,Skull crusher
+fflex|Inner forearm|Wrist flexors|forearms|f|Grips and bends your wrist.|Wrist flexor lowering,Towel squeeze,Hammer curl
+fext|Outer forearm|Wrist extensors|forearms|b|Bends your wrist back. Often sore in tennis elbow.|Wrist extensor lowering,Reverse curl
+uabs|Upper abs|Rectus abdominis, upper|abs|f|Curls your ribs toward your hips.|Cable crunch,Dead bug,Plank
+labs|Lower abs|Rectus abdominis, lower|abs|f|Tilts your pelvis and keeps your low back steady.|Hanging leg raise,Dead bug,Pelvic tilt,Plank
+obliques|Obliques|External and internal obliques|obliques|f|Twists your trunk, and stops it twisting.|Pallof press,Side plank
+serratus|Serratus|Serratus anterior|serratus|f|Holds your shoulder blade against your ribs when you reach.|Push-up plus,Scapular push-up,Wall slide
+utraps|Upper traps|Upper trapezius|traps|b|Shrugs your shoulders and supports your neck.|Shrug,Face pull,Upper trap stretch
+mtraps|Mid back|Middle trapezius and rhomboids|traps|b|Squeezes your shoulder blades together.|Chest-supported row,Seated cable row,Incline T raise,Band pull-apart
+ltraps|Lower traps|Lower trapezius|traps|b|Pulls your shoulder blades down. Key for healthy shoulders.|Prone Y raise,Wall slide,Face pull
+cuff|Rotator cuff|Infraspinatus and teres minor|cuff|b|Keeps your arm centred in its socket.|Band external rotation,Face pull
+lats|Lats|Latissimus dorsi|lats|b|Pulls your arms down and back. Gives your back its width.|Lat pulldown,Neutral-grip lat pulldown,Pull-up,One-arm dumbbell row,Band pulldown
+lowback|Lower back|Erector spinae|lowback|b|Keeps your spine straight when you lift.|Bird dog,Superman,Romanian deadlift
+glutes|Glutes|Gluteus maximus|glutes|b|Drives your hips forward to stand, climb and sprint.|Hip thrust,Glute bridge,Cable pull-through,Single-leg glute bridge
+gmed|Side glute|Gluteus medius|glutes|b|Keeps your hips level when you're on one leg.|Side-lying hip abduction,Banded clamshell,Band side step,Hip abduction machine
+hipflex|Hip flexor|Iliopsoas|hipflex|f|Lifts your knee toward your chest.|Standing knee raise,Hip flexor stretch
+tfl|Outer hip|Tensor fasciae latae|hipside|f|Moves your leg out and steadies your knee.|Band side step,Side-lying hip abduction
+rectus|Front thigh|Rectus femoris|quads|f|Straightens your knee and helps lift your hip.|Leg extension,Back squat,Goblet squat,Bodyweight squat
+vlat|Outer thigh|Vastus lateralis|quads|f|Straightens your knee with a lot of force.|Leg press,Back squat,Walking lunge,Wall sit
+vmed|Inner thigh, above the knee|Vastus medialis|quads|f|Straightens your knee and guides your kneecap.|Leg extension,Step-up,Quad set,Wall sit
+adductors|Groin|Adductors|adductors|f|Pulls your legs together and steadies your hips.|Ball squeeze,Adductor machine,Copenhagen plank,Side lunge
+hamin|Inner hamstring|Semitendinosus and semimembranosus|hamstrings|b|Bends your knee and pulls your hip back.|Romanian deadlift,Lying leg curl,Slider leg curl,Dumbbell Romanian deadlift
+hamout|Outer hamstring|Biceps femoris|hamstrings|b|Bends your knee and powers sprinting.|Seated leg curl,Romanian deadlift,Slider leg curl,Dumbbell Romanian deadlift
+calves|Calf|Gastrocnemius|calves|b|Pushes you onto your toes with a straight knee.|Calf raise,Bodyweight calf raise
+soleus|Lower calf|Soleus|calves|b|Pushes you onto your toes with a bent knee.|Seated calf raise,Bent-knee calf raise
+tibialis|Shin|Tibialis anterior|tibialis|f|Pulls your toes up. Helps prevent shin splints.|Tibialis raise
+peroneal|Outer lower leg|Peroneals|ankleout|f|Steadies your ankle so it doesn't roll.|Band ankle eversion,Single-leg balance
+neck|Neck|Sternocleidomastoid and deep neck flexors|neck|f|Turns, bends and steadies your head.|Chin tuck,Neck isometric hold`.trim().split('\n').map(r=>{const [k,n,a,g,v,d,x]=r.split('|');return [k,{n,a,g,v,d,x:x.split(',')}]}));
+const partOf=m=>PARTS[m]?PARTS[m].g:m;
 
 /* Which movements load a sore area. avoid = left out of plans, care = shown with a warning. */
 const AREAS={neck:'Neck',shoulder:'Shoulder',elbow:'Elbow or wrist',back:'Low back',hip:'Hip',knee:'Knee',ankle:'Ankle'};
 const RISK={
-neck:[/back squat|barbell (full )?squat|good morning|shrug|behind the neck|neck press|neck bridge|headstand|handstand|upright row|front squat/i,/^deadlift|barbell row|bent over|cable crunch|sit-?up|standing calf|^calf raise|romanian/i],
-shoulder:[/overhead|seated dumbbell press|shoulder press|military|\bdips?\b|pull-?ups?|chin-?up|hanging|upright row|snatch|jerk|behind the neck|ab wheel|handstand|pike push|arnold|pullover|clean and press|push press/i,/bench press|incline .*press|fly|skull|lateral raise|lat pulldown|^push-?ups?|barbell curl|dumbbell curl/i],
+neck:[/half-kneeling|back squat|barbell (full )?squat|good morning|shrug|behind the neck|neck press|neck bridge|headstand|handstand|upright row|front squat/i,/farmer|v-up|^deadlift|barbell row|bent over|cable crunch|sit-?up|standing calf|^calf raise|romanian/i],
+shoulder:[/overhead|seated dumbbell press|shoulder press|military|\bdips?\b|pull-?ups?|chin-?up|hanging|upright row|snatch|jerk|behind the neck|half-kneeling|woodchop|ab wheel|handstand|pike push|arnold|pullover|clean and press|push press/i,/punch|mountain climber|bench press|incline .*press|fly|skull|lateral raise|lat pulldown|^push-?ups?|barbell curl|dumbbell curl/i],
 elbow:[/skull|\bdips?\b|chin-?up|close-grip|barbell curl|triceps press/i,/curl|push-?up|pull-?up|pushdown|deadlift|row/i],
-back:[/^deadlift|barbell deadlift|good morning|barbell row|bent over|back squat|barbell (full )?squat|sit-?up|clean|snatch|kettlebell swing|stiff/i,/romanian|leg press|front squat|hip thrust|rowing machine|superman|overhead press|walking lunge/i],
-hip:[/back squat|full squat|front squat|hanging leg|bulgarian|pistol|deep squat|sumo/i,/lunge|leg press|step-?up|rowing machine|romanian|goblet squat|hip flexor|straight leg/i],
+back:[/v-up|extension with rotation|^deadlift|barbell deadlift|good morning|barbell row|bent over|back squat|barbell (full )?squat|sit-?up|clean|snatch|kettlebell swing|stiff/i,/side bend|woodchop|hyperextension|farmer|romanian|leg press|front squat|hip thrust|rowing machine|superman|overhead press|walking lunge/i],
+hip:[/v-up|jackkni|back squat|full squat|front squat|hanging leg|bulgarian|pistol|deep squat|sumo/i,/lunge|leg press|step-?up|rowing machine|romanian|goblet squat|hip flexor|straight leg/i],
 knee:[/lunge|jump|pistol|bulgarian|full squat|hop|bound|sprint|sissy/i,/back squat|front squat|leg extension|step-?up|leg press|goblet squat|running|wall sit/i],
 ankle:[/jump|hop|bound|sprint|running|skipping/i,/calf raise|lunge|treadmill|brisk walk|step-?up/i]};
 
@@ -164,6 +231,8 @@ const COURSES=[
 {id:'home',t:'Home with dumbbells',s:'No gym needed',goal:'fit',days:3,eq:'db'},
 {id:'zero',t:'Zero equipment',s:'Just you and the floor',goal:'fit',days:3,eq:'bw'},
 {id:'ppl',t:'Push, pull, legs',s:'Six days, high volume',goal:'muscle',days:6,eq:'gym'}];
+/* ready-made workouts: exercise:reps:weight in lb */
+const WORKOUTS=[{id:'hero',t:'Superhero circuit',s:'17 moves with bands and kettlebells',c:'#a8326e',rest:15,note:'One round, moving straight from one exercise to the next. Rest a few minutes and go again if you feel good.',ex:"Kettlebell and band curl:10:20,Band reverse fly:10,Kettlebell side bend:10:25,Single-arm farmer's walk:35:35,Banded glute kickback:12,Banded hip abduction:12,Single-arm band fly:10,Pallof press circles:6,Single-arm band row:10,Rotational band punch:10,Half-kneeling kettlebell press:10:20,Kettlebell woodchopper:10:15,Push-up to mountain climber:20,Kettlebell V-up:10:10,Back hyperextension:12,Back extension with rotation:8,Dead bug with punch:10"}];
 /* starting weight as a share of bodyweight for a new male lifter, per hand for dumbbells */
 const START={'Back squat':.5,'Front squat':.4,'Leg press':.8,'Goblet squat':.2,'Goblet box squat':.17,'Deadlift':.6,'Romanian deadlift':.45,'Dumbbell Romanian deadlift':.17,'Hip thrust':.6,'Cable pull-through':.25,'Bulgarian split squat':.08,'Walking lunge':.08,'Step-up':.08,'Leg extension':.3,'Lying leg curl':.28,'Seated leg curl':.3,'Seated calf raise':.35,'Calf raise':.45,'Hip abduction machine':.4,'Bench press':.4,'Incline bench press':.33,'Dumbbell bench press':.15,'Incline dumbbell press':.13,'Dumbbell floor press':.15,'Machine chest press':.35,'Cable fly':.08,'Barbell row':.35,'Chest-supported row':.35,'Seated cable row':.4,'One-arm dumbbell row':.18,'Lat pulldown':.4,'Neutral-grip lat pulldown':.38,'Overhead press':.27,'Seated dumbbell press':.1,'Lateral raise':.045,'Face pull':.14,'Rear delt fly':.04,'Incline T raise':.03,'Dumbbell curl':.08,'Barbell curl':.2,'Hammer curl':.09,'Triceps pushdown':.18,'Skull crusher':.17,'Overhead triceps extension':.1,'Pallof press':.1,'Cable crunch':.25};
 /* One-rep max as a multiple of bodyweight: novice, intermediate, advanced, elite, world class. Rough guides. */
@@ -239,3 +308,92 @@ const FOODS=[
 ['Pumpkin seeds','1 oz',163,8.5,4.2,13.9,1.8,15,2.3,156,223,2.2,0,0,0,5],
 ['Olive oil','1 tbsp',119,0,0,13.5,0,0,0.1,0,0,0,0,0,0,0]];
 const MICRO=[['fib','Fiber','g'],['ca','Calcium','mg'],['fe','Iron','mg'],['mg','Magnesium','mg'],['k','Potassium','mg'],['zn','Zinc','mg'],['b12','Vitamin B12','µg'],['vc','Vitamin C','mg'],['vd','Vitamin D','IU'],['na','Sodium (limit)','mg']];
+
+/* grams in one serving of each basic food, and what to call it when recognising photos */
+const GRAMS={'Eggs':[100,'eggs'],'Egg whites':[243,'egg whites'],'Chicken breast, cooked':[170,'grilled chicken breast'],'Salmon, cooked':[170,'grilled salmon'],'Ground beef 90% lean, cooked':[170,'cooked ground beef'],'Sirloin steak, lean, cooked':[170,'steak'],'Tuna, canned in water':[120,'canned tuna'],'Sardines in oil':[92,'sardines'],'Greek yogurt, 2%':[227,'yogurt'],'Cottage cheese, 2%':[226,'cottage cheese'],'Milk, whole':[244,'a glass of milk'],'Milk, 2%':[244,''],'Cheddar cheese':[28,'cheese'],'Whey protein (check your label)':[31,'a protein shake'],'Tofu, firm, calcium-set':[126,'tofu'],'Black beans, cooked':[172,'black beans'],'Lentils, cooked':[198,'lentils'],'Hummus':[62,'hummus'],'Oats, dry':[40,'oatmeal'],'White rice, cooked':[158,'white rice'],'Brown rice, cooked':[202,'brown rice'],'Whole wheat pasta, cooked':[140,'plain pasta'],'Whole wheat bread':[64,'sliced bread'],'Bagel, plain':[105,'a bagel'],'Potato, baked with skin':[173,'a baked potato'],'Sweet potato, baked':[114,'sweet potato'],'Banana':[118,'a banana'],'Apple':[182,'an apple'],'Orange':[131,'an orange'],'Blueberries':[148,'blueberries'],'Strawberries':[152,'strawberries'],'Raisins':[41,'raisins'],'Spinach, raw':[60,'spinach leaves'],'Broccoli, cooked':[156,'broccoli'],'Red bell pepper':[119,'bell pepper'],'Avocado':[75,'avocado'],'Peanut butter':[32,'peanut butter'],'Almonds':[28,'almonds'],'Pumpkin seeds':[28,'pumpkin seeds'],'Olive oil':[13.5,'']};
+/* common dishes, typical values per 100 g: name|what to look for|typical grams|kcal|protein|carbs|fat|fiber|sodium mg */
+const DISHES=`Pizza|pizza|210|266|11|33|10|2.3|598
+Hamburger|a hamburger|220|254|13|24|12|1.4|400
+French fries|french fries|120|312|3.4|41|15|3.8|210
+Hot dog|a hot dog|150|290|10|24|17|1|800
+Sandwich|a sandwich|200|250|12|27|10|2|520
+Grilled cheese sandwich|a grilled cheese sandwich|140|330|13|28|19|1.5|700
+Burrito|a burrito|300|206|9|24|8|3|430
+Tacos|tacos|200|226|9|20|12|3|400
+Quesadilla|a quesadilla|180|290|13|24|16|1.5|600
+Nachos|nachos|200|306|7|32|17|4|450
+Caesar salad|caesar salad|250|150|7|7|11|1.8|330
+Green salad|a green salad|200|50|1.5|6|2.5|2|120
+Greek salad|greek salad with feta|250|105|3.5|5|8|1.6|300
+Pasta with tomato sauce|spaghetti with red sauce|300|130|5|20|3.5|2|220
+Pasta with creamy sauce|spaghetti carbonara|300|190|8|20|9|1.2|300
+Lasagna|lasagna|280|135|8|12|6|1.3|330
+Mac and cheese|macaroni and cheese|250|164|7|19|7|1|300
+Fried rice|fried rice|250|168|5|24|6|1.2|400
+Noodle stir-fry|fried noodles|300|160|6|22|5.5|1.6|420
+Pad thai|pad thai|300|170|8|22|6|1.5|430
+Ramen|a bowl of ramen|550|80|4.5|9|3|.6|420
+Pho|a bowl of pho|600|45|3.5|5.5|1|.4|320
+Soup|a bowl of soup|350|50|2.5|6|2|1|330
+Curry|chicken curry|300|125|9|6|7.5|1.5|350
+Sushi|sushi|220|145|6|28|1|.9|350
+Dumplings|dumplings|180|210|9|25|8|1.5|450
+Spring rolls|spring rolls|150|220|6|26|10|2|450
+Fried chicken|fried chicken|180|270|22|10|16|.5|500
+Chicken wings|chicken wings|180|260|22|4|17|.3|550
+Fried fish|fish and chips|250|230|13|20|11|1.5|350
+Grilled shrimp|shrimp|120|115|22|1.5|2|0|500
+Pork chop|a pork chop|170|231|26|0|14|0|60
+Ribs|barbecue ribs|250|290|20|8|20|.3|480
+Bacon|bacon|25|540|37|1.4|42|0|1700
+Sausage|sausages|100|300|13|2|27|0|800
+Omelette|an omelette|180|155|11|1.5|12|0|300
+Pancakes|pancakes|180|227|6|28|10|1|440
+Waffles|waffles|150|291|8|33|14|1.5|510
+French toast|french toast|150|229|8|25|11|1.2|480
+Breakfast cereal|a bowl of cereal with milk|250|150|5|28|2|2.5|200
+Donut|donuts|60|420|5|49|22|1.5|350
+Croissant|a croissant|60|406|8|46|21|2.6|420
+Muffin|a muffin|110|370|5|52|16|1.5|330
+Cake|a slice of cake|100|370|4|52|17|1|300
+Chocolate cake|chocolate cake|100|370|5|51|17|2.5|320
+Cheesecake|cheesecake|120|321|5.5|26|23|.4|300
+Ice cream|ice cream|130|207|3.5|24|11|.7|80
+Cookies|cookies|45|480|5|65|23|2|330
+Chocolate|a chocolate bar|40|540|7|58|31|5|70
+Potato chips|potato chips|40|536|7|53|35|4.8|530
+Mashed potatoes|mashed potatoes|200|113|2|17|4.2|1.5|320
+Corn|corn|100|96|3.4|21|1.5|2.4|5
+Green beans|green beans|125|35|1.9|7.9|.3|3.2|5
+Carrots|carrots|80|41|.9|9.6|.2|2.8|69
+Tomatoes|tomatoes|120|18|.9|3.9|.2|1.2|5
+Cucumber|cucumber|100|15|.7|3.6|.1|.5|2
+Asparagus|asparagus|120|22|2.4|4|.2|2|14
+Mushrooms|mushrooms|80|28|2.2|5|.5|2.2|2
+Grapes|grapes|150|69|.7|18|.2|.9|2
+Watermelon|watermelon|280|30|.6|7.6|.2|.4|1
+Pineapple|pineapple|165|50|.5|13|.1|1.4|1
+Mango|mango|165|60|.8|15|.4|1.6|1
+Granola|granola|60|471|10|64|20|7|26
+Smoothie|a smoothie|350|60|1.5|13|.4|1.4|20
+Falafel|falafel|100|333|13|32|18|5|294
+Coffee with milk|a cup of coffee with milk|240|20|1.2|2|.8|0|18
+Orange juice|a glass of orange juice|250|45|.7|10|.2|.2|1
+Soda|a glass of cola|355|42|0|10.6|0|0|4`.split('\n').map(r=>{const [n,q,g,...v]=r.split('|');return {n,q,g:+g,v:v.map(Number)}});
+
+/* original recipes. name|minutes|serves-one ingredients (food:grams)|extras|steps|plate drawing */
+const RECIPES=`Salmon rice bowl|25|Salmon, cooked:150;White rice, cooked:180;Avocado:60;Cucumber:80;Spinach, raw:30|Soy sauce, lemon, sesame seeds|Cook the rice.>Season the salmon and sear it skin side down for 5 minutes, then 3 minutes on the other side.>Slice the cucumber and avocado.>Put the rice and spinach in a bowl, flake the salmon on top, and add the vegetables.>Finish with a little soy sauce and lemon.|rice,salmon,avocado,cucumber
+Chicken, rice and broccoli|25|Chicken breast, cooked:170;White rice, cooked:200;Broccoli, cooked:150;Olive oil:10|Garlic, paprika, lemon|Cook the rice.>Flatten the chicken so it's even, then rub it with oil, paprika and garlic.>Pan-fry over medium-high heat for 5 to 6 minutes a side, until it's 165°F (74°C) in the middle.>Steam the broccoli for 4 minutes.>Slice the chicken, plate everything and squeeze over some lemon.|rice,chicken,broccoli
+Steak and sweet potato|35|Sirloin steak, lean, cooked:150;Sweet potato, baked:200;Asparagus:150;Olive oil:10|Rosemary, garlic, black pepper|Cube the sweet potato, toss with half the oil and roast at 425°F (220°C) for 25 minutes.>Add the asparagus to the tray for the last 10 minutes.>Sear the steak for 3 to 4 minutes a side, then rest it for 5 minutes.>Slice across the grain and serve.|sweet,steak,asparagus
+Turkish-style eggs|12|Eggs:150;Greek yogurt, 2%:200;Whole wheat bread:64;Olive oil:10|Garlic, chili flakes, dill|Stir a little grated garlic into the yogurt and spread it on a plate.>Poach or soft-fry the eggs.>Warm the oil with the chili flakes for 30 seconds.>Put the eggs on the yogurt, drizzle with chili oil and serve with toast.|yogurt,egg,bread
+Peanut butter banana oats|8|Oats, dry:60;Milk, 2%:250;Banana:118;Peanut butter:32;Blueberries:60|Cinnamon|Simmer the oats in the milk for 5 minutes, stirring.>Stir in the cinnamon.>Top with sliced banana, blueberries and peanut butter.|oats,banana,berry,peanut
+Berry protein yogurt bowl|5|Greek yogurt, 2%:250;Strawberries:120;Blueberries:80;Almonds:20;Pumpkin seeds:15|Honey|Spoon the yogurt into a bowl.>Slice the strawberries.>Top with the fruit, nuts and seeds, and a little honey.|yogurt,straw,berry,nuts
+Tuna and white bean-style salad|10|Tuna, canned in water:120;Black beans, cooked:120;Tomatoes:120;Cucumber:100;Olive oil:12|Red onion, lemon, parsley|Drain the tuna and rinse the beans.>Chop the tomatoes, cucumber and onion.>Toss everything with the oil and lemon.|greens,tuna,beans,tomato
+Lentil and pepper stew|35|Lentils, cooked:250;Red bell pepper:120;Spinach, raw:60;Tomatoes:150;Olive oil:12|Onion, garlic, cumin|Soften the onion, garlic and pepper in the oil for 8 minutes.>Add the cumin and tomatoes and cook for 5 minutes.>Stir in the lentils and a splash of water and simmer for 15 minutes.>Fold in the spinach until it wilts.|stew,pepper,greens
+Crispy tofu noodle-free stir-fry|25|Tofu, firm, calcium-set:200;Brown rice, cooked:180;Broccoli, cooked:120;Red bell pepper:100;Olive oil:10|Soy sauce, ginger, garlic|Press the tofu dry and cube it.>Fry it in the oil for 8 to 10 minutes until golden, then set it aside.>Stir-fry the vegetables with the ginger and garlic for 4 minutes.>Return the tofu, add soy sauce and serve over the rice.|rice,tofu,broccoli,pepper
+Loaded bean sweet potato|15|Sweet potato, baked:250;Black beans, cooked:150;Avocado:75;Tomatoes:80|Lime, coriander, chili powder|Prick the sweet potato and microwave it for 8 to 10 minutes, until it's soft.>Warm the beans with the chili powder.>Split the potato, fill it with beans, and top with avocado, tomato and lime.|sweet,beans,avocado,tomato
+Lean beef pasta|25|Ground beef 90% lean, cooked:140;Whole wheat pasta, cooked:200;Tomatoes:200;Spinach, raw:60|Onion, garlic, oregano|Boil the pasta.>Brown the beef with the onion and garlic, about 8 minutes, until no pink is left.>Add chopped tomatoes and oregano and simmer for 10 minutes.>Stir in the spinach and pasta.|pasta,beef,greens
+Shrimp and avocado salad|12|Grilled shrimp:180;Avocado:90;Tomatoes:100;Cucumber:100;Spinach, raw:60;Olive oil:10|Lime, chili flakes|Pan-fry the shrimp for 2 minutes a side, until they're pink all the way through.>Chop the vegetables and toss them with the oil and lime.>Top with the shrimp.|greens,shrimp,avocado,tomato
+Hummus veggie plate|10|Hummus:90;Whole wheat bread:64;Carrots:100;Cucumber:100;Red bell pepper:80;Eggs:100|Paprika, lemon|Boil the eggs for 8 minutes, then cool and halve them.>Cut the vegetables into sticks.>Spread the hummus, dust it with paprika, and arrange everything around it.|hummus,egg,carrot,cucumber
+Cottage cheese pancakes|15|Cottage cheese, 2%:150;Eggs:100;Oats, dry:50;Strawberries:100|Vanilla, cinnamon|Blend the cottage cheese, eggs, oats and vanilla until smooth.>Cook small pancakes over medium heat for 2 to 3 minutes a side.>Top with strawberries.|pancake,straw`.split('\n').map(r=>{const [n,t,i,x,s,d]=r.split('|');return {n:n.replace('white bean-style','bean').replace('noodle-free ',''),t:+t,i:i.split(';').map(q=>{const k=q.lastIndexOf(':');return [q.slice(0,k),+q.slice(k+1)]}),x,s:s.split('>'),d:d.split(',')}});
+const RMEAT=/chicken|beef|steak|salmon|tuna|sardine|shrimp/i;
