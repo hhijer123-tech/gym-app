@@ -1,5 +1,5 @@
-const CACHE='gym-e1551e22';
-const CORE=['./','index.html','app.css','app.js','nutri.js','recipes.js','data.js','exdb.js','body.js','body-mesh.js','zxing.js','food.js','archivo.woff2','manifest.webmanifest','icon-192.png','icon-512.png','icon-180.png'];
+const CACHE='gym-8f78621b';
+const CORE=['./','index.html','app.css','app.js','coach.js','nutri.js','recipes.js','data.js','exdb.js','body.js','body-mesh.js','zxing.js','food.js','archivo.woff2','manifest.webmanifest','icon-192.png','icon-512.png','icon-180.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(CORE.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{
