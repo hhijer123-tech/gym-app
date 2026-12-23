@@ -401,5 +401,8 @@ function renderAll(){route()}
 addEventListener('hashchange',()=>{buzz();route();scrollTo(0,0)});
 let seen=today();document.addEventListener('visibilitychange',()=>{if(!document.hidden){if(seen!==today()){if(fday===seen)fday=today();seen=today();if(!S.active)route()}dock()}});
 route();if(!S.plan&&!S.routines.length&&!S.prof.goal)setTimeout(()=>{if(!D.open)onboard()},700);
-try{navigator.storage?.persist?.()}catch(e){}if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+try{navigator.storage?.persist?.()}catch(e){}if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')){const sw=navigator.serviceWorker,had=!!sw.controller;let done=false;
+  // when an update arrives, switch to it straight away (everything is already saved)
+  sw.addEventListener('controllerchange',()=>{if(had&&!done){done=true;location.reload()}});
+  sw.register('sw.js',{updateViaCache:'none'}).then(r=>document.addEventListener('visibilitychange',()=>{if(!document.hidden)r.update().catch(()=>{})})).catch(()=>{})}
 }
