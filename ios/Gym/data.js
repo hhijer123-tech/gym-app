@@ -265,7 +265,7 @@ df:[['Breakfast','Eggs:1.5,Oats, dry:1,Banana:1'],['Lunch','Chicken breast, cook
 const MEAT=/chicken|beef|steak|salmon|tuna|sardine/i,DAIRY=/yogurt|milk|cheese|whey/i,EGG=/egg/i;
 
 /* foods: name, serving, then NKEYS per serving (approx. USDA) */
-const NKEYS=['kcal','p','c','f','fib','ca','fe','mg','k','zn','b12','vc','vd','na'];
+const NKEYS=['kcal','p','c','f','fib','ca','fe','mg','k','zn','b12','vc','vd','na','b1','b2','b3','b5','b6','fol','cho','va','ve','vk','ph','cu','mn','se','sug','sat'];
 const FOODS=[
 ['Eggs','2 large',143,12.6,0.7,9.5,0,56,1.8,12,138,1.3,0.9,0,82,142],
 ['Egg whites','1 cup',126,26,1.8,0.4,0,17,0.2,27,396,0.1,0.2,0,0,403],
@@ -307,7 +307,41 @@ const FOODS=[
 ['Almonds','1 oz',164,6,6.1,14.2,3.5,76,1,76,208,0.9,0,0,0,0],
 ['Pumpkin seeds','1 oz',163,8.5,4.2,13.9,1.8,15,2.3,156,223,2.2,0,0,0,5],
 ['Olive oil','1 tbsp',119,0,0,13.5,0,0,0.1,0,0,0,0,0,0,0]];
-const MICRO=[['fib','Fiber','g'],['ca','Calcium','mg'],['fe','Iron','mg'],['mg','Magnesium','mg'],['k','Potassium','mg'],['zn','Zinc','mg'],['b12','Vitamin B12','µg'],['vc','Vitamin C','mg'],['vd','Vitamin D','IU'],['na','Sodium (limit)','mg']];
+/* key, name, unit, group (v vitamin, m mineral, o other), what it does */
+const MICRO=`va|Vitamin A|µg|v|Helps you see in low light, and keeps your skin and immune system working.
+b1|B1 (thiamine)|mg|v|Helps turn carbs into energy your muscles and nerves can use.
+b2|B2 (riboflavin)|mg|v|Helps release energy from food and keeps skin and eyes healthy.
+b3|B3 (niacin)|mg|v|Helps turn food into energy and supports your nerves and skin.
+b5|B5 (pantothenic acid)|mg|v|Helps your body make and break down fats and release energy.
+b6|B6 (pyridoxine)|mg|v|Helps you use protein and make brain chemicals such as serotonin.
+b12|Vitamin B12|µg|v|Needed for red blood cells and healthy nerves. Found almost only in animal foods, so vegans usually need fortified food or a supplement.
+fol|Folate|µg|v|Needed to make new cells. It matters most before and during early pregnancy.
+cho|Choline|mg|v|Used for memory, muscle control and moving fat out of the liver.
+vc|Vitamin C|mg|v|Helps build collagen for tendons and skin, and helps you absorb iron from plants.
+vd|Vitamin D|IU|v|Helps you absorb calcium and keeps bones and muscles strong. Sunlight makes it too, so food isn't your only source.
+ve|Vitamin E|mg|v|Protects your cells from damage.
+vk|Vitamin K|µg|v|Needed for blood to clot and for strong bones. If you take warfarin, keep your intake steady and ask your doctor before changing it.
+ca|Calcium|mg|m|Builds bones and teeth and helps muscles contract.
+fe|Iron|mg|m|Carries oxygen in your blood. Low iron can leave you tired and short of breath.
+mg|Magnesium|mg|m|Helps muscles relax and supports sleep, nerves and energy.
+ph|Phosphorus|mg|m|Works with calcium in your bones, and is part of how cells store energy.
+k|Potassium|mg|m|Balances sodium, supports healthy blood pressure and helps muscles contract. If you have kidney disease, ask your doctor how much is right.
+zn|Zinc|mg|m|Helps with healing, immunity and building protein.
+cu|Copper|mg|m|Helps you use iron and build connective tissue.
+mn|Manganese|mg|m|Helps with bone, cartilage and using carbs.
+se|Selenium|µg|m|Supports your thyroid and protects cells.
+fib|Fiber|g|o|Feeds your gut, keeps you regular and helps you feel full.
+na|Sodium|mg|x|This one is a limit. Most of it comes from packaged and restaurant food.
+sug|Total sugar|g|i|Includes the natural sugar in fruit and milk, so there's no set target. It's added sugar that's worth keeping low.
+sat|Saturated fat|g|x|This one is a limit: about a tenth of your calories. It's mostly in butter, cheese, fatty meat and pastries.`.split('\n').map(r=>r.split('|'));
+/* how well today's food covers the nutrients each thing depends on */
+const WELL={muscle:['Muscle','p mg k zn vd ca','#1f4dff','M4 9v6M7 6v12M17 6v12M20 9v6M7 12h10','Protein to build with, plus the minerals muscles need to contract and repair.'],
+energy:['Energy','fe b1 b2 b3 b5 b6 b12 mg','#c46a00','M13 3 5 14h6l-1 7 8-11h-6z','Iron to carry oxygen, and the B vitamins that turn food into fuel.'],
+rest:['Recovery','p mg vc zn b6 k','#5b3fd6','M20 14.500A8.500 8.500 0 1 1 9.500 4a7 7 0 0 0 10.500 10.500z','Protein, magnesium and vitamin C to repair and wind down after training.'],
+brain:['Brain','cho b12 fol b6 fe zn','#a72f8f','M12 5a3 3 0 0 0-5.500 1.500A3.200 3.200 0 0 0 5 12a3.200 3.200 0 0 0 2.500 5A3 3 0 0 0 12 18.500zM12 5a3 3 0 0 1 5.500 1.500A3.200 3.200 0 0 1 19 12a3.200 3.200 0 0 1-2.500 5A3 3 0 0 1 12 18.500','Choline, iron and B vitamins used for memory and focus.'],
+bone:['Bones','ca vd vk ph mg','#0b7f8c','M8 16 16 8M6.500 13.500a2.200 2.200 0 1 0 .5 3.500 2.200 2.200 0 1 0 3.500.5M17.500 10.500a2.200 2.200 0 1 0-.5-3.500 2.200 2.200 0 1 0-3.500-.5','Calcium, and the vitamins that put it into bone.'],
+immune:['Immunity','vc vd va zn se b6','#0b7d55','M12 3.500 5 6v6c0 4.500 3 7 7 8.500 4-1.500 7-4 7-8.500V6z','Vitamins A, C and D, zinc and selenium.'],
+skin:['Skin and hair','va vc ve zn cu p','#c2385b','M12 3.500l1.800 5.200 5.200 1.800-5.200 1.800L12 17.500l-1.800-5.200L5 10.500l5.200-1.800zM18.500 16v4M16.500 18h4','Protein and vitamins A, C and E for skin, hair and nails.']};
 
 /* grams in one serving of each basic food, and what to call it when recognising photos */
 const GRAMS={'Eggs':[100,'eggs'],'Egg whites':[243,'egg whites'],'Chicken breast, cooked':[170,'grilled chicken breast'],'Salmon, cooked':[170,'grilled salmon'],'Ground beef 90% lean, cooked':[170,'cooked ground beef'],'Sirloin steak, lean, cooked':[170,'steak'],'Tuna, canned in water':[120,'canned tuna'],'Sardines in oil':[92,'sardines'],'Greek yogurt, 2%':[227,'yogurt'],'Cottage cheese, 2%':[226,'cottage cheese'],'Milk, whole':[244,'a glass of milk'],'Milk, 2%':[244,''],'Cheddar cheese':[28,'cheese'],'Whey protein (check your label)':[31,'a protein shake'],'Tofu, firm, calcium-set':[126,'tofu'],'Black beans, cooked':[172,'black beans'],'Lentils, cooked':[198,'lentils'],'Hummus':[62,'hummus'],'Oats, dry':[40,'oatmeal'],'White rice, cooked':[158,'white rice'],'Brown rice, cooked':[202,'brown rice'],'Whole wheat pasta, cooked':[140,'plain pasta'],'Whole wheat bread':[64,'sliced bread'],'Bagel, plain':[105,'a bagel'],'Potato, baked with skin':[173,'a baked potato'],'Sweet potato, baked':[114,'sweet potato'],'Banana':[118,'a banana'],'Apple':[182,'an apple'],'Orange':[131,'an orange'],'Blueberries':[148,'blueberries'],'Strawberries':[152,'strawberries'],'Raisins':[41,'raisins'],'Spinach, raw':[60,'spinach leaves'],'Broccoli, cooked':[156,'broccoli'],'Red bell pepper':[119,'bell pepper'],'Avocado':[75,'avocado'],'Peanut butter':[32,'peanut butter'],'Almonds':[28,'almonds'],'Pumpkin seeds':[28,'pumpkin seeds'],'Olive oil':[13.5,'']};
