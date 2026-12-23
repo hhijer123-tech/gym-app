@@ -403,6 +403,6 @@ let seen=today();document.addEventListener('visibilitychange',()=>{if(!document.
 route();if(!S.plan&&!S.routines.length&&!S.prof.goal)setTimeout(()=>{if(!D.open)onboard()},700);
 try{navigator.storage?.persist?.()}catch(e){}if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')){const sw=navigator.serviceWorker,had=!!sw.controller;let done=false;
   // when an update arrives, switch to it straight away (everything is already saved)
-  sw.addEventListener('controllerchange',()=>{if(had&&!done){done=true;location.reload()}});
+  sw.addEventListener('controllerchange',()=>{if(!had||done)return;done=true;const go=()=>location.reload();if(D.open||S.active)document.addEventListener('visibilitychange',()=>{if(document.hidden)go()});else go()});
   sw.register('sw.js',{updateViaCache:'none'}).then(r=>document.addEventListener('visibilitychange',()=>{if(!document.hidden)r.update().catch(()=>{})})).catch(()=>{})}
 }
